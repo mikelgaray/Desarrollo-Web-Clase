@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+
+<gym xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="XSDGYM.xsd">
+    <users>
+        <user id='a01' >
+            <name>Mikel</name> 
+            <username>mikel_21</username>
+            <client>
+                <fee>30</fee>
+                <Activity>Pilates</Activity>
+            </client>
+            <date_of_birth>21-09-2006</date_of_birth>
+            <sex>Men</sex>
+            <gmail>garaymikelaritz@gmail.com</gmail>
+            <dni>79400055f</dni>
+        </user>
+        <user id='a02' >
+            <name>Ekain</name> 
+            <username>torres33</username>
+            <coach>
+            <salary>1545</salary>
+            </coach>
+            <date_of_birth>10-04-2000</date_of_birth>
+            <sex>Men</sex>
+            <gmail>ekaintorresmiranda@gmail.com</gmail>
+            <dni>12345678A</dni>
+        </user>
+        <user id='a03' >
+            <name>Alain</name> 
+            <username>martinez53</username>
+            <client>
+                <fee>45</fee>
+                <coach>a04</coach>
+                <Activity>Zumba</Activity>
+            </client>
+            <date_of_birth>2-09-2005</date_of_birth>
+            <sex>Men</sex>
+            <gmail>20alainmartinez05@gmail.com</gmail>
+            <dni>62581234H</dni>
+        </user>
+        <user id='a04' >
+            <name>Paula</name> 
+            <username>paula.s</username>
+            <coach>
+                <salary>1235</salary>
+            </coach>
+            <date_of_birth>1-06-2002</date_of_birth>
+            <sex>Women</sex>
+            <gmail>paulasabatel@gmail.com</gmail>
+            <dni>87654321D</dni>
+        </user>
+        <user id='a05' >
+          <name>Hugo</name> 
+            <username>funkopop84</username>
+            <client>
+                <fee>25</fee>
+                <coach>a04</coach>
+                <Activity>Gap</Activity>
+            </client>
+            <date_of_birth>15-03-2001</date_of_birth>
+            <sex>Other</sex>
+            <gmail>hugocañas@gmail.com</gmail>
+            <dni>98765432K</dni>
+        </user>
+    </users>
+    <machines>
+        <machine cod='b01'>
+            <name>Bench press</name>
+            <description>The bench press is a free-weight exercise that primarily works the upper body.</description>
+            <muscle_group>upper body</muscle_group>
+            <zone>2</zone>
+            <type>1</type>
+        </machine>
+        <machine cod='b02'>
+            <name>Treadmill</name>
+            <description>A treadmill is a physical training machine that can be electrically or manually propelled and can be used for running or walking without moving from one place.</description>
+            <muscle_group>full body</muscle_group>
+            <zone>1</zone>
+            <type>2</type>
+        </machine>
+        <machine cod='b03'>
+            <name>Elliptical Bicycle</name>
+            <description>An elliptical trainer is a piece of gym equipment for standing aerobic exercise, which consists of two pedals on which you ride and two upright bars that are optionally gripped with your hands to assist the propulsive movement of your legs and make the exercise easier.</description>
+            <muscle_group>full body</muscle_group>
+            <zone>1</zone>
+            <type>2</type>
+        </machine>
+        <machine cod='b04'>
+            <name>Calisthenics machine</name>
+            <description>La calistenia consiste en la formación de un proceso físico y mental en cual se involucran diferentes calentamientos de peso corporal.</description>
+            <muscle_group>full body</muscle_group>
+            <zone>3</zone>
+            <type>4</type>
+        </machine>
+    </machines>
+</gym>

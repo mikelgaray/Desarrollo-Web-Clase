@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<xsd:schema version="1.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    
+    <xsd:complexType name='sextype'>
+        <xsd:simpleContent>
+            <xsd:restriction base='xsd:string'>
+                <xsd:enumeration value='Men'/>
+                <xsd:enumeration value='Women'/>
+                <xsd:enumeration value='Other'/>
+            </xsd:restriction>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    <xsd:complexType name="clienttype">
+        <xsd:sequence>
+            <xsd:element name="fee" type="xsd:decimal"/>
+            <xsd:element name="coach" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Activity" type="ActivityType"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="coachtype">
+        <xsd:sequence>
+            <xsd:element name="salary" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="gmailtype">
+        <xsd:simpleContent>
+            <xsd:restriction base="xsd:string">
+                <xs:pattern value="[a-zA-Z0-9._%+-]+@gmail\.com"/>
+            </xsd:restriction>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    <xsd:complexType name="dnitype">
+        <xsd:simpleContent>
+            <xsd:restriction base="xsd:string">
+                <xs:pattern value="[0-9]{8}[A-Z]{1}"/>
+            </xsd:restriction>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    <xsd:complexType name="ActivityType">
+	<xsd:simpleContent>
+            <xsd:restriction base='xsd:string'>
+                <xsd:enumeration value='Pilates'/>
+                <xsd:enumeration value='Zumba'/>
+                <xsd:enumeration value='Gap'/>
+            </xsd:restriction>
+        </xsd:simpleContent>
+	</xsd:complexType>
+	
+    
+    
+    
+    
+    <xsd:element name="gym">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="users">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="user" maxOccurs='unbounded'>
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="Name" type="xsd:string"/>
+                                        <xsd:element name="username" type="xsd:string" />
+                                        <xsd:choice>
+                                            <xsd:element name="client" type="clienttype"/>
+                                            <xsd:element name="coach" type="coachtype"/>
+                                        </xsd:choice>
+                                        <xsd:element name="date_of_birth" type="xsd:date"/>
+                                        <xsd:element name="sex" type="sextype"/>
+                                        <xsd:element name="gmail" type="gmailtype"/>
+                                        <xsd:element name="dni" type="dnitype"/>
+                                    </xsd:sequence> 
+                                </xsd:complexType>
+                                <xsd:attribute name="id" type="xsd:string"/>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                
+                <xsd:element name="machines">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="machine" maxOccurs='unbounded'>
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:elemtent name="Name" type="xsd:string"/>
+                                        <xsd:element name="description" type="xsd:string"/>
+                                        <xsd:element name="muscle_group" type="xsd:string"/>
+                                        <xsd:element name="zone" type="xsd:integer"/>
+                                        <xsd:element name="type" type="xsd:integer"/>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                                <xsd:attribute name="cod" type="xsd:integer"/>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    
+</xsd:schema>

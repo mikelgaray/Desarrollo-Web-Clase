@@ -1,0 +1,144 @@
+<!doctype hmtl>
+
+<html>
+
+<head>
+	<title>
+		LMS: Registro 
+	</title>
+	<link rel="stylesheet" type="text/css" href="gimnasio.css">
+	<style>
+	
+
+		
+	</style>
+</head>
+
+<body id=body1 style="background-color:0d0b0b">
+	
+		<header>
+			<div class="menuElemento"><a href="gimnasio.html"><img src="HOME.png" height="20px"></a></div>				
+		</header>
+		
+		<div class="contenedorCabecera">
+			<img src="cabecera2.jpg" div class="imagenCabecera">
+			<div class="contenidoCabecera">LOS MAS SANOS</br>(LMS)</div>  			
+		</div>
+		
+		<h1 id="registro" style="color: white;">REGISTRO</h1>
+		
+		<form action="pageAction.php" id="formularioInscripcion" method="POST">
+			<fieldset>
+					<legend>DATOS PERSONALES</legend><br/>
+					 <div class="contenedorDatos">
+        
+						<div class="contenedorCampos">
+							<label for="usuario">Nombre</label><br/>
+							<input type="text" name="nombre" id="nombre" /><br/><br/>
+							<label for="username">Username</label><br/>
+							<input type="text" name="username" id="username" /><br/><br/>	
+							<label for="dni">Dni</label><br/>
+							<input type="text" name="dni" id="dni" maxlength="9" required/><br/><br/>
+							
+							<label for="Fee">Fee( Basic(25)/ Normal(30)/ Pro(45))</label><br/>
+							<input type="text" name="Fee" id="Fee"/><br/><br/>
+							
+							<label for="email">Email:</label><br/>
+							<input type="email" name="email" id="email" /><br/><br/>
+							
+							<label for="fecha">Fecha de nacimiento</label><br/>
+							<input type="date" name="date" value="date" id="date" /> <br/><br/>
+							
+							<label for="hombre">Hombre</label>
+							<input type="radio" name="genero" id="hombre"><br/><br/>
+							<label for="mujer">Mujer</label> 
+							<input type="radio" name="genero"  id="mujer"> <br/><br/>
+							<label for="otro">Otro</label>
+							<input type="radio" name="genero"  id="otro">
+							
+							
+						</div>
+						<div class="contenedorGif">
+							<img src="oferta.gif" height="400">
+						</div>
+					</div>
+				</fieldset> <br/><br/>
+			
+			
+				<fieldset>
+					<legend>ACTIVIDADES A REALIZAR</legend><br/>
+						<div class="contenedorClases">
+							<div class="Clases">						
+								<div class="checkboxgrande">
+								<label for="pilates">Pilates</label>
+									<input type="checkbox" name="pilates" id="pilates" /><br/><br/>
+								</div>
+								<div class="seleccionClase">
+								<img src="pilates.gif" height="150">
+								</div>
+							</div>
+							<div class="Clases">						
+								<div class="checkboxgrande">
+									<label for="zumba">Zumba</label>
+									<input type="checkbox" name="zumba" id="zumba" /><br/><br/>
+								</div>
+								<img src="zumba.gif" height="150">
+							</div>
+							<div class="Clases">
+								<div class="checkboxgrande">
+								<label for="spinning">Gap</label>					
+									<input type="checkbox" name="spinning" id="spinning" /><br/><br/>
+								</div>
+								<img src="gap.gif" height="150">
+							</div>
+							
+							
+							
+						
+						</div>
+				</fieldset><br/><br/>
+				
+				
+			
+			<input type="reset" value="RESET" >
+			<a href="#registro"><input type="button" onclick="enviarFormulario()" value="ENVIAR">
+			
+
+
+
+
+		</form><br/><br/>
+		
+		<footer>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">Contacto</a></div>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">Avisos legales</a></div>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">FAQ</a></div>
+		<div class="elementoFooter">
+		<a href="https://www.instagram.com/" target="_blank"><img src="instagram.png" height="20px"></a>
+		<a href="https://es-es.facebook.com/" target="_blank"><img src="facebook.png"height="20px"></a>
+		<a href="https://x.com/i/flow/login" target="_blank"><img src="twitter.png"height="20px"></a>
+		</div>
+		</footer>
+		
+		<script>
+		function enviarFormulario() {
+		const formulario = document.getElementById('formularioInscripcion');
+		const formData = new formData(formulario);
+		
+		fetch('pageAction.php', {
+		method: 'POST',
+		body: formData
+    })
+		.then(response => response.text()) 
+		.catch(error => {
+			console.error('Error al enviar los datos:', error);
+    });
+  }
+		}
+		</script>
+	
+</body>
+
+
+
+</html>

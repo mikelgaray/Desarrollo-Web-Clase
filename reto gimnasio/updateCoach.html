@@ -1,0 +1,97 @@
+<!doctype hmtl>
+
+<html>
+
+<head>
+	<title>
+		LMS: Update
+	</title>
+	<link rel="stylesheet" type="text/css" href="gimnasio.css">
+	<style>
+	
+
+		
+	</style>
+</head>
+
+<body id=body1 style="background-color:0d0b0b">
+	
+		<header>
+			<div class="menuElemento"><a href="gimnasio.html"><img src="HOME.png" height="20px"></a></div>				
+		</header>
+		
+		<div class="contenedorCabecera">
+			<img src="cabecera2.jpg" div class="imagenCabecera">
+			<div class="contenidoCabecera">LOS MAS SANOS</br>(LMS)</div>  			
+		</div>
+		
+		<h1 id="Modificar" style="color: white;">Datos De Usuario a Modificar</h1>
+		
+		<form action="/Reto final LMS/php/actualizar.php" id="formularioInscripcion" method="post">
+			<fieldset>
+					<legend>DATOS PERSONALES</legend><br/>
+					 <div class="contenedorDatos">
+        
+						<div class="contenedorCampos">
+							<label for="dni">Dni</label><br/>
+							<input type="text" name="dni" id="dni" maxlength="9" required/><br/><br/>
+							<label for="id">Coach Id</label><br/>
+							<input type="text" name="id" id="id" /><br/><br/>	
+							<ul style="color: white;">
+							<li>Ekain= a02</li>
+							<li>Paula= a04</li>
+							</ul>
+							
+							
+						</div>
+						<div class="contenedorGif">
+							<img src="oferta.gif" height="400">
+						</div>
+					</div>
+				</fieldset> <br/><br/>
+			
+				
+				
+			
+			<input type="reset" value="RESET" >
+			<a href="#Modificar"><input type="submit" onclick="enviarFormulario2()" value="Update">
+			
+
+
+
+
+		</form><br/><br/>
+		
+		<footer>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">Contacto</a></div>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">Avisos legales</a></div>
+		<div class="elementoFooter"><a href="Ejercicio CSS 03.html">FAQ</a></div>
+		<div class="elementoFooter">
+		<a href="https://www.instagram.com/" target="_blank"><img src="instagram.png" height="20px"></a>
+		<a href="https://es-es.facebook.com/" target="_blank"><img src="facebook.png"height="20px"></a>
+		<a href="https://x.com/i/flow/login" target="_blank"><img src="twitter.png"height="20px"></a>
+		</div>
+		</footer>
+		
+		<script>
+		function enviarFormulario2() {
+		const formulario = document.getElementById('formularioUpdate');
+		const formData = new formData(formulario);
+		
+		fetch('actualizar.php', {
+		method: 'POST',
+		body: formData
+    })
+		.then(response => response.text()) 
+		.catch(error => {
+			console.error('Error al enviar los datos:', error);
+    });
+  }
+		
+		</script>
+	
+</body>
+
+
+
+</html>
